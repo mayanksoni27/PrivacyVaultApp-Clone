@@ -20,18 +20,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.StickyNote2
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -126,16 +124,6 @@ fun DashboardScreen(onNavigate: (String) -> Unit) {
                 }
             }
 
-            // quick actions
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item { QuickChip("Add photos", Icons.Filled.Add) { onNavigate(Routes.PHOTOS) } }
-                    item { QuickChip("Add files", Icons.Filled.Add) { onNavigate(Routes.DOCS) } }
-                    item { QuickChip("New note", Icons.Filled.Add) { onNavigate("note/0") } }
-                    item { QuickChip("New contact", Icons.Filled.Add) { onNavigate(Routes.CONTACTS) } }
-                }
-            }
-
             // recent media
             if (s.recent.isNotEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
@@ -190,8 +178,7 @@ fun DashboardScreen(onNavigate: (String) -> Unit) {
                         Column {
                             Text("Links & Notes", style = MaterialTheme.typography.titleMedium, color = scheme.onSecondaryContainer)
                             Text(
-                                if (s.links == 0) "Save your links, UPI IDs, developer info" else "${s.links} saved entr${if (s.links == 1) "y" else "ies"}",
-                                style = MaterialTheme.typography.bodySmall, color = scheme.onSecondaryContainer
+                                if (s.links == 0) "Save your links, UPI IDs, developer info" else "${s.links} saved entr${if (s.links == 1) "y" else "ies"}",                                style = MaterialTheme.typography.bodySmall, color = scheme.onSecondaryContainer
                             )
                         }
                     }
@@ -199,11 +186,6 @@ fun DashboardScreen(onNavigate: (String) -> Unit) {
             }
         }
     }
-}
-
-@Composable
-private fun QuickChip(label: String, icon: ImageVector, onClick: () -> Unit) {
-    AssistChip(onClick = onClick, label = { Text(label) }, leadingIcon = { Icon(icon, null, Modifier.size(18.dp)) })
 }
 
 @Composable
@@ -232,3 +214,4 @@ private fun CategoryCard(
         }
     }
 }
+
