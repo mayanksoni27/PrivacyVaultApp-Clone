@@ -178,7 +178,8 @@ fun DashboardScreen(onNavigate: (String) -> Unit) {
                         Column {
                             Text("Links & Notes", style = MaterialTheme.typography.titleMedium, color = scheme.onSecondaryContainer)
                             Text(
-                                if (s.links == 0) "Save your links, UPI IDs, developer info" else "${s.links} saved entr${if (s.links == 1) "y" else "ies"}",                                style = MaterialTheme.typography.bodySmall, color = scheme.onSecondaryContainer
+                                if (s.links == 0) "Save your links, UPI IDs, developer info" else "${s.links} saved entr${if (s.links == 1) "y" else "ies"}",                                
+                                style = MaterialTheme.typography.bodySmall, color = scheme.onSecondaryContainer
                             )
                         }
                     }
