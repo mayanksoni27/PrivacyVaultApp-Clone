@@ -259,45 +259,6 @@ fun DashboardScreen(onNavigate: (String) -> Unit) {
 
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Card(
-                    onClick = { onNavigate(Routes.BIN) },
-                    colors = CardDefaults.cardColors(
-                        containerColor = scheme.surfaceVariant
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        Modifier.padding(20.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.Filled.Delete,
-                            null,
-                            Modifier.size(28.dp),
-                            tint = scheme.onSurfaceVariant
-                        )
-                        Spacer(Modifier.size(16.dp))
-                        Column {
-                            Text(
-                                "Bin",
-                                style = MaterialTheme.typography.titleMedium,
-                                color = scheme.onSurfaceVariant
-                            )
-                            Text(
-                                if (s.bin == 0) {
-                                    "Empty · items are deleted after 30 days"
-                                } else {
-                                    "${s.bin} item(s) · auto-deleted after 30 days"
-                                },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = scheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
-
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                Card(
                     onClick = { onNavigate(Routes.LINKS) },
                     colors = CardDefaults.cardColors(
                         containerColor = scheme.secondaryContainer
@@ -329,6 +290,45 @@ fun DashboardScreen(onNavigate: (String) -> Unit) {
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = scheme.onSecondaryContainer
+                            )
+                        }
+                    }
+                }
+            }
+
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Card(
+                    onClick = { onNavigate(Routes.BIN) },
+                    colors = CardDefaults.cardColors(
+                        containerColor = scheme.surfaceVariant
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        Modifier.padding(20.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            Icons.Filled.Delete,
+                            null,
+                            Modifier.size(28.dp),
+                            tint = scheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.size(16.dp))
+                        Column {
+                            Text(
+                                "Bin",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = scheme.onSurfaceVariant
+                            )
+                            Text(
+                                if (s.bin == 0) {
+                                    "Empty · items are deleted after 30 days"
+                                } else {
+                                    "${s.bin} item(s) · auto-deleted after 30 days"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = scheme.onSurfaceVariant
                             )
                         }
                     }
