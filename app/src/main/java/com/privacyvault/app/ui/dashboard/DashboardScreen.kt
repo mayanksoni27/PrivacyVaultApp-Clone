@@ -4,6 +4,13 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +37,7 @@ import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Lock
@@ -48,9 +56,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -385,66 +397,100 @@ private fun CategoryCard(
 
 @Composable
 private fun DeveloperInfoCard() {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val arrowRotation by animateFloatAsState(
+        targetValue = if (expanded) 180f else 0f,
+        label = "developerArrow"
+    )
+    val contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+
     Card(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.tertiaryContainer
         ),
         shape = RoundedCornerShape(20.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .animateContentSize()
     ) {
-        Column(
-            Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
+        Column(Modifier.fillMaxWidth()) {
+            // Header: tap karne par section khulta / band hota hai
             Row(
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { expanded = !expanded }
+                    .padding(20.dp)
             ) {
                 Icon(
                     Icons.Filled.Code,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                    tint = contentColor,
                     modifier = Modifier.size(28.dp)
                 )
                 Spacer(Modifier.size(12.dp))
-                Column {
+                Column(Modifier.weight(1f)) {
                     Text(
                         "Developer",
                         style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onTertiaryContainer
+                        color = contentColor
                     )
                     Text(
                         DEVELOPER_NAME,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onTertiaryContainer
+                        color = contentColor
+                    )
+                }
+                Icon(
+                    Icons.Filled.ExpandMore,
+                    contentDescription = if (expanded) "Band karo" else "Kholo",
+                    tint = contentColor,
+                    modifier = Modifier
+                        .size(28.dp)
+                        .rotate(arrowRotation)
+                )
+            }
+
+            AnimatedVisibility(
+                visible = expanded,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut()
+            ) {
+                Column(
+                    modifier = Modifier.padding(
+                        start = 20.dp,
+                        end = 20.dp,
+                        bottom = 20.dp
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    DeveloperLinkButton(
+                        "GitHub",
+                        Icons.Filled.Code,
+                        DEVELOPER_GITHUB
+                    )
+                    DeveloperLinkButton(
+                        "Email",
+                        Icons.Filled.Email,
+                        "mailto:$DEVELOPER_EMAIL"
+                    )
+                    DeveloperLinkButton(
+                        "Telegram",
+                        Icons.Filled.Send,
+                        DEVELOPER_TELEGRAM
+                    )
+                    DeveloperLinkButton(
+                        "UPI",
+                        Icons.Filled.AccountBalanceWallet,
+                        "upi://pay?pa=${Uri.encode(DEVELOPER_UPI_ID)}&pn=${Uri.encode(DEVELOPER_NAME)}"
+                    )
+                    DeveloperLinkButton(
+                        "Other Link",
+                        Icons.Filled.Link,
+                        DEVELOPER_OTHER_LINK
                     )
                 }
             }
-
-            DeveloperLinkButton(
-                "GitHub",
-                Icons.Filled.Code,
-                DEVELOPER_GITHUB
-            )
-            DeveloperLinkButton(
-                "Email",
-                Icons.Filled.Email,
-                "mailto:$DEVELOPER_EMAIL"
-            )
-            DeveloperLinkButton(
-                "Telegram",
-                Icons.Filled.Send,
-                DEVELOPER_TELEGRAM
-            )
-            DeveloperLinkButton(
-                "UPI",
-                Icons.Filled.AccountBalanceWallet,
-                "upi://pay?pa=${Uri.encode(DEVELOPER_UPI_ID)}&pn=${Uri.encode(DEVELOPER_NAME)}"
-            )
-            DeveloperLinkButton(
-                "Other Link",
-                Icons.Filled.Link,
-                DEVELOPER_OTHER_LINK
-            )
         }
     }
 }
