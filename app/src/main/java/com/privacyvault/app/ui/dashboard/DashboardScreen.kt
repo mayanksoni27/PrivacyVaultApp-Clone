@@ -464,31 +464,42 @@ private fun DeveloperInfoCard() {
                     ),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    DeveloperLinkButton(
-                        "GitHub",
-                        Icons.Filled.Code,
-                        DEVELOPER_GITHUB
-                    )
-                    DeveloperLinkButton(
-                        "Email",
-                        Icons.Filled.Email,
-                        "mailto:$DEVELOPER_EMAIL"
-                    )
-                    DeveloperLinkButton(
-                        "Telegram",
-                        Icons.Filled.Send,
-                        DEVELOPER_TELEGRAM
-                    )
-                    DeveloperLinkButton(
-                        "UPI",
-                        Icons.Filled.AccountBalanceWallet,
-                        "upi://pay?pa=${Uri.encode(DEVELOPER_UPI_ID)}&pn=${Uri.encode(DEVELOPER_NAME)}"
-                    )
-                    DeveloperLinkButton(
-                        "Other Link",
-                        Icons.Filled.Link,
-                        DEVELOPER_OTHER_LINK
-                    )
+                    if (DEVELOPER_GITHUB.isNotBlank()) {
+                        DeveloperLinkButton(
+                            "GitHub",
+                            Icons.Filled.Code,
+                            DEVELOPER_GITHUB
+                        )
+                    }
+                    if (DEVELOPER_EMAIL.isNotBlank()) {
+                        DeveloperLinkButton(
+                            "Email",
+                            Icons.Filled.Email,
+                            "mailto:$DEVELOPER_EMAIL"
+                        )
+                    }
+                    if (DEVELOPER_TELEGRAM.isNotBlank()) {
+                        DeveloperLinkButton(
+                            "Telegram",
+                            Icons.Filled.Send,
+                            DEVELOPER_TELEGRAM
+                        )
+                    }
+                    if (DEVELOPER_UPI_ID.isNotBlank()) {
+                        DeveloperLinkButton(
+                            "UPI",
+                            Icons.Filled.AccountBalanceWallet,
+                            "upi://pay?pa=${Uri.encode(DEVELOPER_UPI_ID)}&pn=${Uri.encode(DEVELOPER_NAME)}",
+                            displayText = "UPI  \u2022  $DEVELOPER_UPI_ID"
+                        )
+                    }
+                    if (DEVELOPER_OTHER_LINK.isNotBlank()) {
+                        DeveloperLinkButton(
+                            "Other Link",
+                            Icons.Filled.Link,
+                            DEVELOPER_OTHER_LINK
+                        )
+                    }
                 }
             }
         }
@@ -499,7 +510,8 @@ private fun DeveloperInfoCard() {
 private fun DeveloperLinkButton(
     title: String,
     icon: ImageVector,
-    uri: String
+    uri: String,
+    displayText: String = title
 ) {
     val context = LocalContext.current
 
@@ -529,6 +541,6 @@ private fun DeveloperLinkButton(
             modifier = Modifier.size(18.dp)
         )
         Spacer(Modifier.size(8.dp))
-        Text(title)
+        Text(displayText)
     }
 }
