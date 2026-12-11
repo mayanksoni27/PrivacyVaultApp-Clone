@@ -21,6 +21,7 @@ import com.privacyvault.app.ui.media.PhotoEditorScreen
 import com.privacyvault.app.ui.media.VideoPlayerScreen
 import com.privacyvault.app.ui.notes.NoteEditorScreen
 import com.privacyvault.app.ui.notes.NotesScreen
+import com.privacyvault.app.ui.settings.AboutScreen
 import com.privacyvault.app.ui.settings.BackupScreen
 import com.privacyvault.app.ui.settings.IconPickerScreen
 import com.privacyvault.app.ui.settings.IntruderLogsScreen
@@ -45,6 +46,7 @@ object Routes {
     const val LINKS = "links"
     const val BACKUP = "backup"
     const val UPDATE = "update"
+    const val ABOUT = "about"
 }
 
 @Composable
@@ -81,7 +83,8 @@ fun VaultNavHost() {
                 onIntruders = { nav.navigate(Routes.INTRUDERS) },
                 onIcons = { nav.navigate(Routes.ICONS) },
                 onBackup = { nav.navigate(Routes.BACKUP) },
-                onUpdate = { nav.navigate(Routes.UPDATE) }
+                onUpdate = { nav.navigate(Routes.UPDATE) },
+                onAbout = { nav.navigate(Routes.ABOUT) }
             )
         }
         composable(Routes.INTRUDERS) { IntruderLogsScreen(onBack = back) }
@@ -102,6 +105,7 @@ fun VaultNavHost() {
         composable(Routes.LINKS) { LinksScreen(onBack = back) }
         composable(Routes.BACKUP) { BackupScreen(onBack = back) }
         composable(Routes.UPDATE) { UpdateScreen(onBack = back) }
+        composable(Routes.ABOUT) { AboutScreen(onBack = back) }
         composable(
             Routes.VIDEO,
             arguments = listOf(navArgument("id") { type = NavType.StringType })
