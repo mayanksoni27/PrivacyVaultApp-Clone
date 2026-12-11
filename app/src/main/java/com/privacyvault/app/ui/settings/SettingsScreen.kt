@@ -24,7 +24,6 @@ import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Shield
@@ -183,7 +182,6 @@ fun SettingsScreen(
             Section("App") {
                 ClickRow(Icons.Filled.SystemUpdate, "App updates", "Version $version · tap to check for a new version", onUpdate)
                 ClickRow(Icons.Filled.DarkMode, "Theme", when (theme) { 1 -> "Light"; 2 -> "Dark"; else -> "Follow system" }) { dlg = Dlg.THEME }
-                ClickRow(Icons.Filled.Lock, "Lock now", "The vault also locks when the app is minimized") { session.lock() }
                 ClickRow(Icons.Filled.Info, "About", "Privacy Vault $version · developer & support", onAbout)
             }
             Text(
