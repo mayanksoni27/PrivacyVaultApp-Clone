@@ -73,7 +73,7 @@ import com.privacyvault.app.ui.util.vaultApp
 import kotlinx.coroutines.delay
 import kotlin.math.sqrt
 
-private enum class Dlg { NONE, CHANGE_PIN, DECOY, THEME, DELAY, SHAKE, ABOUT }
+private enum class Dlg { NONE, CHANGE_PIN, DECOY, THEME, DELAY, SHAKE }
 
 private val DELAYS = listOf(0 to "Immediately", 15 to "After 15 seconds", 30 to "After 30 seconds", 60 to "After 1 minute", 300 to "After 5 minutes")
 
@@ -83,7 +83,8 @@ fun SettingsScreen(
     onIntruders: () -> Unit,
     onIcons: () -> Unit,
     onBackup: () -> Unit,
-    onUpdate: () -> Unit
+    onUpdate: () -> Unit,
+    onAbout: () -> Unit
 ) {
     val vm = appViewModel<SettingsViewModel>()
     val ctx = LocalContext.current
@@ -183,7 +184,7 @@ fun SettingsScreen(
                 ClickRow(Icons.Filled.SystemUpdate, "App updates", "Version $version · tap to check for a new version", onUpdate)
                 ClickRow(Icons.Filled.DarkMode, "Theme", when (theme) { 1 -> "Light"; 2 -> "Dark"; else -> "Follow system" }) { dlg = Dlg.THEME }
                 ClickRow(Icons.Filled.Lock, "Lock now", "The vault also locks when the app is minimized") { session.lock() }
-                ClickRow(Icons.Filled.Info, "About", "Privacy Vault $version") { dlg = Dlg.ABOUT }
+                ClickRow(Icons.Filled.Info, "About", "Privacy Vault $version · developer & support", onAbout)
             }
             Text(
                 "Everything is stored encrypted on this device only.",
@@ -205,18 +206,6 @@ fun SettingsScreen(
             { vm.setLockDelay(it); dlg = Dlg.NONE }
         ) { dlg = Dlg.NONE }
         Dlg.SHAKE -> ShakeDialog(vm, shakeSens) { dlg = Dlg.NONE }
-        Dlg.ABOUT -> AlertDialog(
-            onDismissRequest = { dlg = Dlg.NONE },
-            title = { Text("Privacy Vault $version") },
-            text = {
-                Text(
-                    "An encrypted vault for photos, videos, documents, contacts, notes and links.\n\n" +
-                        "• Files: AES-256-GCM\n• PINs: salted PBKDF2\n• No ads, no analytics, no accounts\n" +
-                        "• The only network use is the manual update check\n\nOpen source: github.com/mayanksoni27/PrivacyVaultApp"
-                )
-            },
-            confirmButton = { TextButton(onClick = { dlg = Dlg.NONE }) { Text("Close") } }
-        )
         Dlg.NONE -> {}
     }
 }
