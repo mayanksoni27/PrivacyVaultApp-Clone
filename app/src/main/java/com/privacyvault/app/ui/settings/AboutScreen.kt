@@ -58,17 +58,17 @@ import com.privacyvault.app.ui.util.armGuard
 private const val DEVELOPER_NAME = "Mayank Soni"
 
 // Developer section
-private const val DEVELOPER_WEBSITE = "https://example.com"          // poora link
+private const val DEVELOPER_WEBSITE = ""          // poora link
 private const val DEVELOPER_INSTAGRAM = ""                           // sirf username, jaise "mayank"
 private const val DEVELOPER_X = ""                                   // sirf username, jaise "mayank"
 private const val DEVELOPER_GITHUB = "https://github.com/mayanksoni27" // poora link
-private const val DEVELOPER_TELEGRAM = "https://t.me/demo"           // poora link
-private const val DEVELOPER_EMAIL = "demo@example.com"               // sirf email
+private const val DEVELOPER_TELEGRAM = ""           // poora link
+private const val DEVELOPER_EMAIL = "hello.mayanksoni@gmail.com"               // sirf email
 
 // Support section
 private const val SUPPORT_BUYMEACOFFEE = ""                          // poora link, jaise "https://buymeacoffee.com/mayank"
 private const val SUPPORT_PATREON = ""                               // poora link
-private const val SUPPORT_UPI_ID = "demo@upi"                        // sirf UPI ID
+private const val SUPPORT_UPI_ID = "mayanksoni27@upi"                        // sirf UPI ID
 
 private class AboutLink(
     val icon: ImageVector,
